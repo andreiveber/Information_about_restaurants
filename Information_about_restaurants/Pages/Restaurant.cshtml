@@ -1,0 +1,56 @@
+﻿@page
+@model Information_about_restaurants.Pages.RestaurantModel   
+@{
+    ViewData["Title"] = "О ресторане Птичка";
+}
+
+<div class="restaurant-info-container">
+    <h1 class="restaurant-title">@Model.RestaurantName</h1>
+    
+    <div class="restaurant-details">
+        <div class="detail-item">
+            <span class="detail-label">Кухня:</span>
+            <span class="detail-value">@Model.CuisineType</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label">Адрес:</span>
+            <span class="detail-value">@Model.Address</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label">Телефон:</span>
+            <span class="detail-value">@Model.Phone</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label">Email:</span>
+            <span class="detail-value">@Model.Email</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label">Рейтинг:</span>
+            <span class="detail-value rating">@Model.Rating ★</span>
+        </div>
+        
+        <div class="detail-item">
+            <span class="detail-label">Часы работы:</span>
+            <span class="detail-value">@Model.OpeningHours</span>
+        </div>
+        
+        <div class="detail-item description">
+            <span class="detail-label">О нас:</span>
+            <p class="detail-value">@Model.Description</p>
+        </div>
+    </div>
+    
+    <div class="restaurant-features">
+        <h3>Наши особенности:</h3>
+        <ul class="features-list">
+            @foreach (var feature in Model.Features)
+            {
+                <li>✓ @feature</li>
+            }
+        </ul>
+    </div>
+</div>

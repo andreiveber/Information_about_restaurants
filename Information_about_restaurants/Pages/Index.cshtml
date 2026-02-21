@@ -1,0 +1,43 @@
+﻿@page
+@model Information_about_restaurants.Pages.IndexModel
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Добро пожаловать в ресторан «Птичка»</h1>
+    <p>Кухня южных культур в самом сердце Челябинска</p>
+
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">О ресторане</h5>
+                    <p class="card-text">Узнайте больше о нашем ресторане, его истории и особенностях.</p>
+                    <a asp-page="/Restaurant" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Наши залы</h5>
+                    <p class="card-text">Посмотрите все залы и зоны ресторана, выберите подходящий для вашего мероприятия.</p>
+                    <a asp-page="/RestaurantsList" class="btn btn-primary">Смотреть залы</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Контакты</h5>
+                    <p class="card-text">
+                        <strong>Адрес:</strong> Челябинск, ул. Труда, 67<br>
+                        <strong>Телефон:</strong> +7 (995) 927-67-67
+                    </p>
+                    <a href="https://ptichka74.ru" target="_blank" class="btn btn-primary">Официальный сайт</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,46 @@
+﻿@page
+@model Information_about_restaurants.Pages.RestaurantsListModel
+@{
+    ViewData["Title"] = "Наши залы";
+}
+
+<h1 class="page-title">Залы и зоны ресторана «Птичка»</h1>
+
+<div class="restaurants-grid">
+    @foreach (var restaurant in Model.Restaurants)
+    {
+        <div class="restaurant-card">
+            <div class="restaurant-card-header">
+                <h2 class="restaurant-card-title">@restaurant.Name</h2>
+                <span class="restaurant-card-rating">@restaurant.Rating ★</span>
+            </div>
+
+            <div class="restaurant-card-body">
+                <div class="restaurant-info">
+                    <p><strong>Кухня:</strong> @restaurant.Cuisine</p>
+                    <p><strong>Адрес:</strong> @restaurant.Address</p>
+                    <p><strong>Телефон:</strong> @restaurant.Phone</p>
+                    <p><strong>Часы работы:</strong> @restaurant.Hours</p>
+                    <p><strong>Ценовой диапазон:</strong> @restaurant.PriceRange</p>
+                </div>
+
+                <div class="restaurant-features-mini">
+                    @foreach (var feature in restaurant.Features.Take(4))
+                    {
+                        <span class="feature-tag">@feature</span>
+                    }
+                    @if (restaurant.Features.Count > 4)
+                    {
+                        <span class="feature-tag">+@(restaurant.Features.Count - 4)</span>
+                    }
+                </div>
+
+                <div class="restaurant-status">
+                    <span class="status-badge @(restaurant.IsOpenNow ? "status-open" : "status-closed")">
+                        @(restaurant.IsOpenNow ? "Открыто сейчас" : "Закрыто")
+                    </span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
